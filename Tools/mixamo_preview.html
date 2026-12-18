@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>影猎人 · 动作筛选</title>
+<style>body{max-width:990px;margin:4vh auto;background:#10131b;color:#edefff;font:16px system-ui}canvas{width:100%;background:#191e29;border-radius:12px}select,button{background:#30384a;color:white;padding:9px;border:0;border-radius:6px;margin:5px}input{accent-color:#75e4cd}p{color:#b9bfd0}#seek{width:65%}</style>
+<h2>影猎人　/　动作筛选</h2>
+<select id="clip"></select><button id="play">暂停</button><select id="speed"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select>
+<label><input type="checkbox" id="flip">左右镜像</label>　<label><input type="checkbox" id="pin">固定髋部水平位置</label>
+<canvas id="view" width="990" height="460"></canvas>
+<input type="range" min="0" id="seek"><span id="counter"></span>
+<p><span style="color:#69efd1">● 左腕</span>　<span style="color:#ffb665">● 右腕</span>　拖动滑块逐帧查看挥击和落脚。镜像仅影响预览。骨架来自原始 FBX，未绑定镰刀。</p>
+<script>
+const data=/*DATA*/{}, el=id=>document.getElementById(id),ctx=el('view').getContext('2d'),sel=el('clip'),slider=el('seek');
+for(const k in data)sel.add(new Option(k,k));
+let t=0,prev=0,playing=true;
+function pause(v){playing=v;el('play').textContent=v?'暂停':'播放'}
+el('play').onclick=()=>pause(!playing);
+sel.onchange=()=>{t=0;slider.max=data[sel.value].frames.length-1;pause(true)};sel.onchange();
+slider.oninput=()=>{t=+slider.value;pause(false)};
+function draw(now){
+const {names,parents,frames}=data[sel.value],N=frames.length;
+if(playing)t=(t+Math.min(100,now-prev)*.03*+el('speed').value)%N;
+prev=now;const f=Math.floor(t),P=frames[f],h=names.indexOf('Hips'),m=el('flip').checked?-1:1;
+slider.value=f;el('counter').textContent='　第 '+(f+1)+' / '+N+' 帧　'+(f/30).toFixed(2)+' 秒';
+ctx.clearRect(0,0,990,460);ctx.font='16px system-ui';
+for(let j=0;j<2;j++){
+const axis=j,center=247+495*j,values=frames.map(a=>a[h][axis]),origin=el('pin').checked?P[h][axis]:(Math.min(...values)+Math.max(...values))/2;
+const scale=Math.min(185,435/(1.55+(el('pin').checked?0:Math.max(...values)-Math.min(...values))));
+function xy(v){return [center+scale*(v[axis]-origin)*(j?1:m),410-scale*v[2]]}
+function line(a,b,color,w){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}
+line([center-220,410],[center+220,410],'#495266',2);ctx.fillStyle='#b6c5dd';ctx.fillText(j?'侧视':'沿前后轴观察',center-55,36);
+parents.forEach((p,i)=>{if(p>=0)line(xy(P[p]),xy(P[i]),'#c5cee0',5)});
+names.forEach((n,i)=>{if(!/^(Left|Right)Hand$/.test(n))return;
+let c=n.startsWith('Left')===(m===1)?'#69efd1':'#ffb665';
+for(let k=Math.max(1,f-7);k<=f;k++)line(xy(frames[k-1][i]),xy(frames[k][i]),c,2);
+ctx.fillStyle=c;ctx.beginPath();ctx.arc(...xy(P[i]),7,0,7);ctx.fill()})
+}requestAnimationFrame(draw)}
+requestAnimationFrame(draw)</script></html>

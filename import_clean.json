@@ -1,0 +1,14 @@
+{
+  "ImportGroups": [{
+    "FactoryName": "FbxFactory",
+    "FactorySettings": {
+      "ImportMesh": false,
+      "ImportAnimations": true,
+      "ImportMaterials": false,
+      "ImportTextures": false,
+      "Skeleton": "/Game/Hunter/PlayableCM/HunterBody_Skeleton.HunterBody_Skeleton"
+    },
+    "FileNames": ["F:/Epic Games/Unreal Projects/Demo_005/美术素材/Hunter/Meshy_triple_combo.fbx"],
+    "DestinationPath": "/Game/Hunter/MeshyGenerated/AnimClean"
+  }]
+}

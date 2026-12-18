@@ -1,0 +1,32 @@
+# ===================== Unreal Engine 自动生成目录 =====================
+# 这些目录/文件由引擎或编译过程生成，删除后可随时重新生成，不需要上传
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Build/
+.vs/
+.vscode/
+.idea/
+*.sln
+*.suo
+*.user
+*.VC.db
+*.opensdf
+*.opendb
+
+# ===================== 打包产物 =====================
+# Release 目录是打包后的游戏(含 >100MB 的 zip/ucas)，GitHub 单文件上限 100MB 无法提交
+# 请改为用 GitHub Release 附件分发(支持最大 2GB 单文件)
+Release/
+
+# ===================== 系统 / IDE / Python =====================
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+
+# ===================== 不提交的文档 =====================
+钧加游戏策划测试题*.docx
+提交说明.md

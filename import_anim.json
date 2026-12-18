@@ -1,0 +1,18 @@
+{
+ "ImportGroups":[{
+  "Filenames":["F:/Epic Games/Unreal Projects/Demo_005/美术素材/Hunter/HunterBody_left_sickle_attack_retargeted.fbx"],
+  "DestinationPath":"/Game/Hunter/PlayableCM/Retargeted",
+  "FactoryName":"FbxFactory",
+  "ImportSettings":{
+   "ImportUI":{
+    "MeshTypeToImport":2,
+    "bImportMesh":false,
+    "bImportAnimations":true,
+    "bImportAsSkeletal":false,
+    "Skeleton":"/Game/Hunter/PlayableCM/HunterBody_Skeleton.HunterBody_Skeleton",
+    "bImportMaterials":false,
+    "bImportTextures":false
+   }
+  }
+ }]
+}
